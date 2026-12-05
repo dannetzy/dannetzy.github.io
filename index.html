@@ -4,14 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>danne.my.id</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,200..700;1,200..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
     <main>
+        <div class="bootao"><img src="assets/img/hutussy2x.svg" alt="Boo Tao"></div>
         <header><a href="https://danne.my.id">~/</a></header>
         <h1>hello there, i'm danne</h1>
 
@@ -47,7 +45,7 @@
         </ul>
     </main>
     <footer>
-        ✿ <a href="https://danne.my.id">danne.my.id</a> ✿
+        ✿ danne.my.id ✿
     </footer>
     <script>
         //made without ai are you proud of me
@@ -57,7 +55,7 @@
             });
         });
 
-        document.querySelectorAll('.preview').forEach((btn, i) => {
+        document.querySelectorAll('.preview').forEach((btn) => {
             btn.addEventListener('click', () => {
                 //i made this myself first but ai had a cleaner solution so yeah
                 const existPrev = document.querySelector('.preview-div');
@@ -75,7 +73,7 @@
 
                 const img = document.createElement('img');
                 img.src = 'assets/img/preview/' + btn.dataset.image;
-                img.width = 400;
+                img.classList.add('preview-image');
                 img.alt = 'Preview image';
 
                 div.append(img);

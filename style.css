@@ -1,9 +1,10 @@
+@import url(https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,200..700;1,200..700&display=swap);
+
 :root {
     --background: #171416;
     --link: #A83C42;
     --text: #E8D4B8;
     --muted-text: #A99B98;
-    --footer: #D17B50;
 }
 
 body {
@@ -34,10 +35,17 @@ main {
     max-width: 1024px;
     margin: 0 auto;
     padding: 2rem 0 0;
-    background: url('assets/img/hutussy.svg') right 0 / 100px no-repeat;
+    position: relative;
 }
 
-header, h1 {
+.bootao {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.5;
+}
+
+header {
     margin-bottom: 2rem;
 }
 
@@ -54,8 +62,9 @@ header, h1 {
 ul {
     list-style: none;
 }
+
 ul li::before {
-    content: "* ";
+    content: "✿ ";
     margin-left: -1em;
 }
 
@@ -71,7 +80,7 @@ footer {
     max-width: 1024px;
     margin: 0 auto;
     padding: 8px 0;
-    color: var(--link);
+    color: var(--text);
 }
 
 .preview {
@@ -89,6 +98,10 @@ footer {
     &:active {
         background-color: rgb(255 255 255 / 20%);
     }
+}
+
+.preview-image {
+    width: min(400px, 100%);
 }
 
 .small {
