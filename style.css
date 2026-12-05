@@ -32,7 +32,8 @@ a {
 
 main {
     max-width: 1024px;
-    margin: 2rem auto 0;
+    margin: 0 auto;
+    padding: 2rem 0 0;
     background: url('assets/img/hutussy.svg') right 0 / 100px no-repeat;
 }
 
