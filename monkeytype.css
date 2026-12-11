@@ -35,11 +35,17 @@
   row-gap: 12px;
 }
 
+.mt-profile {
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+}
+
 .mt-profile-main {
   display: flex;
-  align-items: center;
   gap: 16px;
   flex: 1;
+  margin-bottom: 6px;
 }
 
 .mt-avatar {
