@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>danne.my.id</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="monkeytype.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
@@ -22,8 +23,90 @@
         <p>i also play genshin btw</p>
         <div class="embed">[genshin embed wip, <a href="https://enka.network/u/757577759/">visit my enka profile in the meantime</a>]</div>
         
+        <p>also check out my monkeytype stats/profile</p>
+        <!-- dynamic wip -->
+        <div class="mt-compact-card">
+        <div class="mt-header-row">
+            <div class="mt-profile-main">
+                <img class="mt-avatar" src="assets/img/pfp.png" alt="Avatar">
+                <div class="mt-user-info">
+                    <h2>DannnTzy<button class="mt-open-btn"></button></h2>
+                    <div class="mt-account-meta">
+                    Joined 28 Dec 2023
+                    </div>
+                    <div class="mt-level-container">
+                    <span class="mt-level-num">105</span>
+                    <div class="mt-progress-bar-bg">
+                        <div class="mt-progress-bar-fill" style="width: 78%;"></div>
+                    </div>
+                    <span class="mt-exp-text">3.9k/5.0k</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Tests & Time Typing -->
+            <div class="mt-profile-global-stats">
+                <div class="mt-global-stat-item">
+                    <span class="mt-global-label">tests started</span>
+                    <span class="mt-global-val">8656</span>
+                </div>
+                <div class="mt-global-stat-item">
+                    <span class="mt-global-label">tests completed</span>
+                    <span class="mt-global-val">1155</span>
+                </div>
+                <div class="mt-global-stat-item">
+                    <span class="mt-global-label">time typing</span>
+                    <span class="mt-global-val">15:08:14</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Body: PBs and Leaderboards -->
+        <div class="mt-stats-container">
+            <!-- 15 Seconds -->
+            <div class="mt-stat-col">
+            <span class="mt-label">15 seconds</span>
+            <div class="mt-pb-row">
+                <span class="mt-wpm">167</span>
+                <span class="mt-acc">100%</span>
+            </div>
+            <div class="mt-rank-row">
+                <span class="mt-rank">14786th</span>
+                <span class="mt-percent">Top 2.7%</span>
+            </div>
+            </div>
+
+            <!-- 60 Seconds -->
+            <div class="mt-stat-col">
+            <span class="mt-label">60 seconds</span>
+            <div class="mt-pb-row">
+                <span class="mt-wpm">122</span>
+                <span class="mt-acc">96%</span>
+            </div>
+            <div class="mt-rank-row">
+                <span class="mt-rank">38961st</span>
+                <span class="mt-percent">Top 7.22%</span>
+            </div>
+            </div>
+
+            <!-- 10 Words -->
+            <div class="mt-stat-col">
+            <span class="mt-label">10 words</span>
+            <div class="mt-pb-row">
+                <span class="mt-wpm">192</span>
+                <span class="mt-acc">100%</span>
+            </div>
+            <div class="mt-rank-row">
+                <span class="mt-rank">-</span>
+                <span class="mt-percent">-</span>
+            </div>
+            </div>
+        </div>
+        </div>
+
         <p>i also have this cool cert check it out</p>
         <img src="assets/img/mtcna.jpg" alt="My MTCNA certificate" class="image-zoom">
+
 
         <h2>"projects"</h2>
         <p>if you can even call it that</p>
@@ -38,7 +121,7 @@
         <h2>contact/socials</h2>
         <p>if for some reason you want to contact me, here you go</p>
         <ul>
-            <li>email: <a href="mailto:mdannefebrian@gmail.com">mdannefebrian@gmail.com</a></li>
+            <li>email: <a href="mailto:me@danne.my.id">me@danne.my.id</a></li>
             <li>github: <a href="https://github.com/dannetzy">dannetzy</a></li>
             <li>yt (main): <a href="https://www.youtube.com/@dannetzyy">DanneTzy</a></li>
             <li>yt (school): <a href="https://www.youtube.com/@DanneMikrotik">DanneMikrotik</a></li>
@@ -80,6 +163,10 @@
                 btn.after(div);
             });
         });
+
+        document.querySelector('.mt-open-btn').addEventListener('click', () => {
+            window.open('https://monkeytype.com/profile/DannnTzy', "_blank", "noopener,noreferrer")
+        })
     </script>
 </body>
 </html>

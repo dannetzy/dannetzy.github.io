@@ -5,6 +5,8 @@
     --link: #A83C42;
     --text: #E8D4B8;
     --muted-text: #A99B98;
+    --hover: rgb(255 255 255 / 10%);
+    --active: rgb(255 255 255 / 20%);
 }
 
 body {
@@ -24,10 +26,10 @@ a {
     }
 
     &:hover {
-        background-color: rgb(255 255 255 / 10%);
+        background-color: var(--hover);
     }
     &:active {
-        background-color: rgb(255 255 255 / 20%);
+        background-color: var(--active);
     }
 }
 
@@ -93,10 +95,10 @@ footer {
     font-size: 0.75rem;
 
     &:hover {
-        background-color: rgb(255 255 255 / 10%);
+        background-color: var(--hover);
     }
     &:active {
-        background-color: rgb(255 255 255 / 20%);
+        background-color: var(--active);
     }
 }
 

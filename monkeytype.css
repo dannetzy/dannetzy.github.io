@@ -1,0 +1,182 @@
+@import url(https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap);
+
+:root {
+  --mt-sub-bg: #1e1e2e; 
+  --mt-bg-darker: #1e1e2e; 
+  --mt-text-color: #b4bcd8;
+  --mt-sub-color: #646669; 
+  --mt-purple: #cba6f7;
+  --mt-card: #181825;
+}
+
+.mt-compact-card {
+  font-family: 'Roboto Mono', monospace;
+  background-color: var(--mt-sub-bg);
+  color: var(--mt-text-color);
+  padding: 14px;
+  border-radius: 10px;
+  max-width: 580px; /* Widened slightly to fit the two columns cleanly */
+  box-sizing: border-box;
+}
+
+/* Header Split Layout */
+.mt-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--mt-bg-darker);
+  margin-bottom: 14px;
+  background-color: var(--mt-card);
+  padding: 16px;
+  border-radius: 10px;
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+
+.mt-profile-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.mt-avatar {
+  width: 72px; /* Sized up slightly to match native proportions */
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mt-user-info h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.8rem;
+  font-weight: 400; /* Native uses a normal weight for username */
+  letter-spacing: -0.5px;
+}
+
+.mt-account-meta {
+  font-size: 0.75rem;
+  color: var(--mt-sub-color);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.mt-level-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: var(--mt-sub-color);
+}
+
+.mt-level-num { font-weight: 500; color: var(--mt-text-color); }
+.mt-progress-bar-bg {
+  width: 100px;
+  height: 6px;
+  background-color: var(--mt-bg-darker);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mt-progress-bar-fill {
+  height: 100%;
+  background-color: var(--mt-purple);
+  border-radius: 3px;
+}
+
+/* Right Side Global Stats */
+.mt-profile-global-stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 6px solid var(--mt-bg-darker); /* Subtle separator line */
+  padding-left: 24px;
+  min-width: 140px;
+}
+
+.mt-global-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.mt-global-label {
+  color: var(--mt-sub-color);
+  font-size: 0.75rem;
+  margin-bottom: 2px;
+}
+
+.mt-global-val {
+  font-size: 1.4rem;
+  color: var(--mt-text-color);
+}
+
+/* Bottom Stats Grid */
+.mt-stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  background-color: var(--mt-card);
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.mt-stat-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.mt-label {
+  color: var(--mt-sub-color);
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+}
+
+.mt-pb-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.mt-wpm {
+  font-size: 2.2rem; /* Scaled up slightly to match the header adjustments */
+  font-weight: 400;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.mt-acc {
+  font-size: 0.9rem;
+  color: var(--mt-sub-color);
+}
+
+.mt-rank-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.mt-rank {
+  font-size: 1.1rem;
+  color: var(--mt-text-color);
+}
+
+.mt-percent {
+  font-size: 0.75rem;
+  color: var(--mt-sub-color);
+}
+
+.mt-open-btn {
+    all: unset;
+    width: 1rem;
+    height: 1rem;
+    background: url(assets/open.svg) no-repeat center;
+    padding: 0.5rem;
+    border-radius: 10px;
+    margin-inline-start: 0.5rem;
+    &:hover {
+        background-color: var(--hover);
+    }
+    &:active {
+        background-color: var(--active);
+    }
+}
