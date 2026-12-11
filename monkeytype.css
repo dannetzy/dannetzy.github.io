@@ -89,9 +89,19 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-left: 6px solid var(--mt-bg-darker); /* Subtle separator line */
   padding-left: 24px;
   min-width: 140px;
+  position: relative;
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    width: 6px;
+    height: 100%;
+    background-color: var(--mt-bg-darker);
+    border-radius: 20px;
+  }
 }
 
 .mt-global-stat-item {
