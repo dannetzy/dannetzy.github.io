@@ -7,6 +7,7 @@
   --mt-sub-color: #646669; 
   --mt-purple: #cba6f7;
   --mt-card: #181825;
+  --mt-radius: 10px;
 }
 
 .mt-compact-card {
@@ -14,7 +15,7 @@
   background-color: var(--mt-sub-bg);
   color: var(--mt-text-color);
   padding: 14px;
-  border-radius: 10px;
+  border-radius: var(--mt-radius);
   max-width: 580px; /* Widened slightly to fit the two columns cleanly */
   box-sizing: border-box;
 }
@@ -29,7 +30,7 @@
   margin-bottom: 14px;
   background-color: var(--mt-card);
   padding: 16px;
-  border-radius: 10px;
+  border-radius: var(--mt-radius);
   flex-wrap: wrap;
   row-gap: 12px;
 }
@@ -100,7 +101,7 @@
     width: 6px;
     height: 100%;
     background-color: var(--mt-bg-darker);
-    border-radius: 20px;
+    border-radius: 3px;
   }
 }
 
@@ -127,25 +128,62 @@
   gap: 16px;
   background-color: var(--mt-card);
   padding: 16px;
-  border-radius: 10px;
+  border-radius: var(--mt-radius);
+}
+
+.mt-stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  background-color: var(--mt-card);
+  padding: 16px;
+  border-radius: var(--mt-radius);
+}
+
+.mt-stat-item {
+  display: grid;
 }
 
 .mt-stat-col {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  transition: opacity 0.25s cubic-bezier(.4, 0, .2, 1);
+}
+
+.mt-stat-col:nth-child(2) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mt-stat-item:hover .mt-stat-col:first-child {
+  opacity: 0;
+}
+
+.mt-stat-item:hover .mt-stat-col:nth-child(2) {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .mt-label {
   color: var(--mt-sub-color);
   font-size: 0.75rem;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+.mt-text {
+  color: var(--mt-text-color);
+  font-size: 0.75rem;
+  margin-bottom: 4px;
 }
 
 .mt-pb-row {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 6px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
 }
 
 .mt-wpm {
@@ -163,6 +201,7 @@
 .mt-rank-row {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .mt-rank {
@@ -179,9 +218,9 @@
     all: unset;
     width: 1rem;
     height: 1rem;
-    background: url(assets/open.svg) no-repeat center;
+    background: url(assets/open.svg) no-repeat center / 60%;
     padding: 0.5rem;
-    border-radius: 10px;
+    border-radius: var(--mt-radius);
     margin-inline-start: 0.5rem;
     &:hover {
         background-color: var(--hover);
