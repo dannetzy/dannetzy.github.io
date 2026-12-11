@@ -137,15 +137,6 @@
   border-radius: var(--mt-radius);
 }
 
-.mt-stats-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  background-color: var(--mt-card);
-  padding: 16px;
-  border-radius: var(--mt-radius);
-}
-
 .mt-stat-item {
   display: grid;
 }
