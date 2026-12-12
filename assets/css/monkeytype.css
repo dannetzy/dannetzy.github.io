@@ -1,12 +1,12 @@
 @import url(https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap);
 
 :root {
-  --mt-sub-bg: #1e1e2e; 
-  --mt-bg-darker: #1e1e2e; 
-  --mt-text-color: #b4bcd8;
-  --mt-sub-color: #646669; 
-  --mt-purple: #cba6f7;
-  --mt-card: #181825;
+  --mt-sub-bg: #282828; 
+  --mt-bg-darker: #282828; 
+  --mt-text-color: #ebdbb2;
+  --mt-sub-color: #665c54; 
+  --mt-purple: #d79921;
+  --mt-card: #212121;
   --mt-radius: 10px;
 }
 
@@ -17,7 +17,7 @@
   padding: 14px;
   border-radius: var(--mt-radius);
   max-width: 580px; /* Widened slightly to fit the two columns cleanly */
-  box-sizing: border-box;
+  box-sizing: border-box; 
 }
 
 /* Header Split Layout */
