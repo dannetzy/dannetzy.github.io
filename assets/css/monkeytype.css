@@ -211,6 +211,7 @@
 
 .mt-open-btn {
     all: unset;
+    cursor: pointer;
     width: 1rem;
     height: 1rem;
     background: url(../open.svg) no-repeat center / 60%;
@@ -273,8 +274,7 @@
     font-family: "Roboto Mono", monospace;
     font-style: normal;
     font-weight: 400;
-    font-size: 1rem;
-    line-height: 1rem;
+    font-size: 0.8rem;
 
     background: #101010f2;
     color: #fff;
