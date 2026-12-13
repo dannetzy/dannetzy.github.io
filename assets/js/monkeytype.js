@@ -21,6 +21,14 @@ function setText(id, value) {
   if (el) el.textContent = value;
 }
 
+function setTooltip(id, value, position = 'up') {
+  const el = $(id);
+  if (el) {
+    el.ariaLabel = value;
+    el.dataset.balloonPos = position;
+  }
+}
+
 const fmtDate = (ts) =>
   new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -61,6 +69,14 @@ function getBest(personalBests, mode, mode2) {
   return plain.reduce((a, b) => (b.wpm > a.wpm ? b : a));
 }
 
+function formatNumber(num) {
+    if (num >= 1000) {
+        return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+    }
+
+    return num.toString();
+}
+
 /* ---------- render ---------- */
 
 function renderProfile(data) {
@@ -69,6 +85,7 @@ function renderProfile(data) {
   // Header
   setText("mt-username", data.name);
   setText("mt-joined", `Joined ${fmtDate(data.addedAt)}`);
+  setTooltip("mt-joined", `${Math.floor((Date.now() - data.addedAt) / (1000 * 60 * 60 * 24))} days ago`)
 
   if (data.streak > 1) {
     const streak = document.createElement('div');
@@ -76,6 +93,7 @@ function renderProfile(data) {
     streak.id = 'mt-streak';
     streak.textContent = `Current streak ${data.streak} days`;
     $('mt-joined').after(streak);
+    setTooltip('mt-streak', `Longest streak: ${data.maxStreak} days`);
   }
 
   const openBtn = document.querySelector(".mt-open-btn");
@@ -94,9 +112,16 @@ function renderProfile(data) {
   // Level / XP
   const lvl = getLevelInfo(data.xp ?? 0);
   setText("mt-level", lvl.level);
-  setText("mt-xp", `${Math.floor(lvl.current).toLocaleString()}/${lvl.needed.toLocaleString()}`);
+  setTooltip("mt-level", `${formatNumber(data.xp)} total xp`)
+
+  setText("mt-xp", `${formatNumber(lvl.current)}/${formatNumber(lvl.needed)}`);
+  setTooltip("mt-xp", `${lvl.current.toLocaleString()}/${lvl.needed.toLocaleString()}`);
+
   const bar = $("mt-xp-progress");
-  if (bar) bar.style.width = `${lvl.percent.toFixed(2)}%`;
+  if (bar) {
+    bar.style.width = `${lvl.percent.toFixed(2)}%`;
+    setTooltip("mt-progress-bar", `${lvl.percent.toFixed(2)}%`);
+  }
 
   // Bio
   setText("mt-bio", details?.bio || "-");
@@ -107,6 +132,11 @@ function renderProfile(data) {
   setText("mt-completed", (typingStats?.completedTests ?? 0).toLocaleString());
   setText("mt-time-typing", fmtDuration(typingStats?.timeTyping ?? 0));
 
+  const percent = Math.round(typingStats?.completedTests/typingStats?.startedTests*100);
+  const restarts = (typingStats?.startedTests/typingStats?.completedTests).toFixed(1);
+
+  setTooltip("mt-completed", `${percent}% (${restarts} restarts per completed tests)`);
+
   // Personal bests + leaderboards
   for (const [key, mode, mode2] of MT_BESTS) {
     const pb = getBest(personalBests, mode, mode2);
@@ -114,10 +144,10 @@ function renderProfile(data) {
     if (pb) {
       setText(`mt-pb-${key}-wpm`, Math.round(pb.wpm));
       setText(`mt-pb-${key}-acc`, `${Math.round(pb.acc)}%`);
-      setText(`mt-pb-${key}-detail-wpm`, `${pb.wpm.toFixed(2)} wpm`);
-      setText(`mt-pb-${key}-raw`, `${pb.raw.toFixed(2)} raw`);
-      setText(`mt-pb-${key}-detail-acc`, `${pb.acc.toFixed(2)}% acc`);
-      setText(`mt-pb-${key}-consistency`, `${pb.consistency.toFixed(2)}% con`);
+      setText(`mt-pb-${key}-detail-wpm`, `${parseFloat(pb.wpm.toFixed(2))} wpm`);
+      setText(`mt-pb-${key}-raw`, `${parseFloat(pb.raw.toFixed(2))} raw`);
+      setText(`mt-pb-${key}-detail-acc`, `${parseFloat(pb.acc.toFixed(2))}% acc`);
+      setText(`mt-pb-${key}-consistency`, `${parseFloat(pb.consistency.toFixed(2))}% con`);
       setText(`mt-pb-${key}-date`, fmtDate(pb.timestamp));
     } else {
       setText(`mt-pb-${key}-wpm`, "-");
@@ -134,7 +164,7 @@ function renderProfile(data) {
     if (lb?.rank && lb?.count) {
       const percent = (lb.rank / lb.count) * 100;
       setText(`mt-lb-${key}-rank`, `#${lb.rank.toLocaleString()}`);
-      setText(`mt-lb-${key}-percent`, `top ${percent.toFixed(2)}%`);
+      setText(`mt-lb-${key}-percent`, `top ${parseFloat(percent.toFixed(2))}%`);
     } else {
       setText(`mt-lb-${key}-rank`, "-");
       setText(`mt-lb-${key}-percent`, "-");

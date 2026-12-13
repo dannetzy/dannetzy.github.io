@@ -82,7 +82,6 @@
   height: 6px;
   background-color: var(--mt-bg-darker);
   border-radius: 3px;
-  overflow: hidden;
 }
 .mt-progress-bar-fill {
   height: 100%;
@@ -251,4 +250,81 @@
     .mt-loading {
         animation: none;
     }
+}
+
+[aria-label] {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Tooltip */
+[aria-label][data-balloon-pos]::after {
+    content: attr(aria-label);
+    position: absolute;
+    z-index: 10;
+
+    opacity: 0;
+    pointer-events: none;
+
+    text-indent: 0;
+    text-shadow: none;
+    white-space: nowrap;
+
+    font-family: "Roboto Mono", monospace;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1rem;
+
+    background: #101010f2;
+    color: #fff;
+
+    border-radius: 0.25rem;
+    padding: 0.5em 1em;
+
+    transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+}
+
+/* Tooltip arrow */
+[aria-label][data-balloon-pos]::before {
+    content: "";
+
+    position: absolute;
+    z-index: 10;
+
+    width: 0;
+    height: 0;
+
+    border: 5px solid transparent;
+    border-top-color: #101010f2;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+}
+
+/* Position: Up */
+[aria-label][data-balloon-pos="up"]::after {
+    left: 50%;
+    bottom: 100%;
+    margin-bottom: 10px;
+    transform: translate(-50%, 4px);
+}
+
+[aria-label][data-balloon-pos="up"]::before {
+    left: 50%;
+    bottom: 100%;
+    transform: translate(-50%, 4px);
+}
+
+/* Show on hover */
+[aria-label][data-balloon-pos]:hover::after,
+[aria-label][data-balloon-pos]:hover::before {
+    opacity: 1;
+}
+
+[aria-label][data-balloon-pos="up"]:hover::after,
+[aria-label][data-balloon-pos="up"]:hover::before {
+    transform: translate(-50%, 0);
 }
