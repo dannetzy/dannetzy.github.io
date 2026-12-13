@@ -26,7 +26,6 @@
   justify-content: space-between;
   align-items: stretch;
   padding-bottom: 20px;
-  border-bottom: 2px solid var(--mt-bg-darker);
   margin-bottom: 14px;
   background-color: var(--mt-card);
   padding: 16px;
@@ -66,10 +65,10 @@
   font-size: 0.75rem;
   color: var(--mt-sub-color);
   line-height: 1.4;
-  margin-bottom: 8px;
 }
 
 .mt-level-container {
+  margin-top: 8px;
   display: flex;
   align-items: center;
   gap: 10px;

@@ -70,6 +70,14 @@ function renderProfile(data) {
   setText("mt-username", data.name);
   setText("mt-joined", `Joined ${fmtDate(data.addedAt)}`);
 
+  if (data.streak > 1) {
+    const streak = document.createElement('div');
+    streak.classList.add('mt-account-meta');
+    streak.id = 'mt-streak';
+    streak.textContent = `Current streak ${data.streak} days`;
+    $('mt-joined').after(streak);
+  }
+
   const openBtn = document.querySelector(".mt-open-btn");
   if (openBtn) {
     openBtn.onclick = () =>
