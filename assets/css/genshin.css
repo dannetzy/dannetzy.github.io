@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
+
+@font-face {
+	font-family: "Shinshin";
+	src: url("https://enka.network/fonts/ShinShin.woff2") format("woff2");
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+    --genshin-font: Shinshin, sans-serif;
+    --open-sans: "Open Sans", sans-serif;
+    --genshin-text: #fff;
+    --genshin-subtext: #c5c5c5;
+}
+
+.genshin-card {
+    background: url(../img/genshin/namecard.png) center / 100%;
+    width: fit-content;
+    padding: 0.5rem;
+    font-family: var(--open-sans);
+    color: var(--genshin-text);
+    text-shadow: 0px .08em .2em black;
+}
+
+.genshin-card-container {
+    display: flex;
+    gap: 3rem;
+    background: radial-gradient(ellipse, transparent, rgb(0 0 0 / 40%));
+    padding: 0.25rem;
+}
+
+.genshin-profile-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.genshin-avatar {
+    width: 98px;
+    height: 98px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: rgb(0 0 0 / 40%);
+}
+
+.genshin-avatar-img {
+    max-width: 130%;
+    max-height: 130%;
+}
+
+.genshin-profile-name {
+    font-family: var(--genshin-font);
+    font-size: 1.5rem;
+}
+
+.genshin-profile-level {
+    font-family: var(--genshin-font);
+    font-size: 1.1rem;
+    color: var(--genshin-subtext);
+}
+
+.genshin-profile-bio {
+    color: var(--genshin-subtext);
+    margin-top: 0.5rem;
+}
+
+.genshin-endgame-table tr td:nth-child(1) {
+    font-family: var(--genshin-font);
+    font-size: 1.1rem;
+    text-align: right;
+}
+
+.genshin-endgame-table tr td:nth-child(3) {
+    font-family: var(--open-sans);
+    font-size: 0.9rem;
+    vertical-align: center;
+    line-height: 2;
+}
+
+.genshin-endgame-table tr td {
+    padding: 0 3px;
+}
+
+.genshin-icons {
+    width: 1.8rem;
+}
