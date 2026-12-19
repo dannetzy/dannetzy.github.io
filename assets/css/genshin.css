@@ -26,7 +26,7 @@
 
 .genshin-card-container {
     display: flex;
-    gap: 3rem;
+    gap: 1rem;
     background: radial-gradient(ellipse, transparent, rgb(0 0 0 / 40%));
     padding: 0.25rem;
 }
